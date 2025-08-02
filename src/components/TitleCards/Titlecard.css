@@ -1,0 +1,83 @@
+.card-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+    -ms-overflow-style: none;
+    padding-bottom: 10px;
+  }
+  
+  .card {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  
+  .card:hover {
+    transform: scale(1.05);
+  }
+  
+  .card h2 {
+    font-size: 18px;
+  }
+  
+  .card img {
+    width: 240px;
+    height: auto;
+  }
+  
+  
+.card-list::-webkit-scrollbar {
+    display: none; 
+  }
+  .card-list .card p{
+    position: relative;
+    bottom: 10px;
+    right: 10px;
+    text-decoration: none;
+    color:white
+  }
+
+  .movie-card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 20px 10px 10px;
+    color: white;
+  }
+
+  .movie-title {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .watch-later-btn {
+    background: rgba(229, 9, 20, 0.9);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+  }
+
+  .watch-later-btn:hover {
+    background: rgba(229, 9, 20, 1);
+    transform: scale(1.05);
+  }
+
+  .watch-later-btn.in-list {
+    background: rgba(0, 255, 0, 0.8);
+  }
+
+  .watch-later-btn.in-list:hover {
+    background: rgba(0, 255, 0, 1);
+  }
+  

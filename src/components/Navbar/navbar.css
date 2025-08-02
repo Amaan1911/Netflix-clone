@@ -1,0 +1,160 @@
+#logo {
+    height: 100px;
+  }
+  
+  /* MAIN NAVBAR */
+  .navbar {
+    width: 100%;
+    padding: 16px 24px;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    font-size: 14px;
+    backdrop-filter: blur(4px);
+    
+  }
+  
+  /* NAV LINKS */
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  
+  .navbar a:hover {
+    color: #ff4d4d;
+  }
+  
+  /* LEFT SIDE */
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .navbar-left img {
+    width: 120px;
+    height: auto;
+  }
+  
+  /* NAV MENU */
+  .navbar-left ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .navbar-left ul li {
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  
+  .navbar-left ul li:hover {
+    color: #ff4d4d;
+  }
+  
+  /* RIGHT SIDE */
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  /* ICONS */
+  .navbar-right .icons {
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    color: white;
+  }
+  
+  .navbar-right .icons:hover {
+    color: red;
+  }
+  
+  /* WATCH LATER BUTTON */
+  .watch-later-nav-btn {
+    background: rgba(229, 9, 20, 0.9);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .watch-later-nav-btn:hover {
+    background: rgba(229, 9, 20, 1);
+    transform: scale(1.05);
+  }
+
+  .watch-later-count {
+    background: #fff;
+    color: #e50914;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+  }
+  
+  /* PROFILE IMAGE */
+  .navbar-right img {
+    width: 50px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 10%;
+  }
+  
+  /* PROFILE WRAPPER */
+  .navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+.navbar .dropdown{
+    position: absolute;
+    top:100%;
+    right:0;
+    width: max-content;
+    background: #191919;
+    padding: 18px 22px ;
+    text-decoration: underline;
+    z-index: 1;
+    display: none ;
+}
+
+.navbar .dropdown p{
+    cursor: pointer;
+    font-size : 13px
+}
+
+.navbar-profile:hover .dropdown{
+    display: block;
+}
+
+.nav-dark{
+  background-color: #141414;
+}
