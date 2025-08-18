@@ -8,9 +8,9 @@ const WatchLater = () => {
 
   if (watchLaterMovies.length === 0) {
     return (
-      <div className="watch-later-page">
+      <div className="watch-later-page ">
         <Navbar />
-        <div className="watch-later-container">
+        <div className="watch-later-container ">
           <h2>Watch Later</h2>
           <p>No movies in your watch later list.</p>
         </div>

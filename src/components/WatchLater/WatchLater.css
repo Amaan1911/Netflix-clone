@@ -1,13 +1,16 @@
 .watch-later-page {
   min-height: 100vh;
   background: #141414;
+
 }
 
 .watch-later-container {
   padding: 20px;
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 100px; /* Account for fixed navbar */
+  padding-top: 100px;
+  margin-top: 30px;
+  
 }
 
 .watch-later-container h2 {

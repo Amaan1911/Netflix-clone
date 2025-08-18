@@ -32,7 +32,7 @@ const Navbar = () => {
           alt=""
         />
         <ul>
-          <li>Home</li>
+          <li onClick={() => navigate("/")}>Home</li>
           <li>Tv Shows</li>
           <li>Movies</li>
           <li>New & Popular</li>
@@ -46,11 +46,8 @@ const Navbar = () => {
 
         {/* <span class="material-symbols-outlined">notifications_active</span> */}
         <i className=" icons fas fa-bell"></i>
-        
-        <button 
-          className="watch-later-nav-btn"
-          onClick={handleWatchLaterClick}
-        >
+
+        <button className="watch-later-nav-btn" onClick={handleWatchLaterClick}>
           Watch Later
           {watchLaterMovies.length > 0 && (
             <span className="watch-later-count">{watchLaterMovies.length}</span>
