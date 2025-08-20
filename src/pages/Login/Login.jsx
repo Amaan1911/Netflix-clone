@@ -1,119 +1,128 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import "./login.css"
+import React, { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import "./login.css";
 import logo from "../../assets/logo.png";
 
 const Login = () => {
-  const [signState, setSignState] = useState("Sign In")
-  const [formData, setFormData] = useState({
-    username: '',
-    password: ''
-  });
-  const [error, setError] = useState('');
+  const [signState, setSignState] = useState("Sign In");
+  const [formData, setFormData] = useState({ email: "", password: "", name: "" });
+  const [error, setError] = useState("");
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const location = useLocation();
+  const { login, signup, loginWithGoogle } = useAuth();
+
+  // If redirected from a protected route, go back there after login
+  const from = location.state?.from?.pathname || "/";
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    
-    if (signState === "Sign In") {
-      const result = login(formData.username, formData.password);
-      if (result.success) {
-        navigate('/');
+    setError("");
+    try {
+      if (signState === "Sign In") {
+        await login(formData.email, formData.password);
+        navigate(from, { replace: true });
       } else {
-        setError(result.message);
+        await signup(formData.email, formData.password);
+        setSignState("Sign In");
+        setError("Account created successfully! Please sign in.");
       }
+    } catch (err) {
+      setError(err.message || "Something went wrong.");
+    }
+  };
+
+  const handleGoogle = async () => {
+    setError("");
+    try {
+      await loginWithGoogle();
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(err.message || "Google sign-in failed.");
     }
   };
 
   return (
     <div className="login">
-      <img src={logo} alt="" className="login-logo" />
+      <img src={logo} alt="logo" className="login-logo" />
       <div className="login-form">
         <h1>{signState}</h1>
 
         <form onSubmit={handleSubmit}>
-          {signState === "Sign Up" ? (
-            <input 
-              type="text" 
-              placeholder="Your Name" 
+          {signState === "Sign Up" && (
+            <input
+              type="text"
+              placeholder="Your Name"
               name="name"
-              value={formData.name || ''}
+              value={formData.name}
               onChange={handleInputChange}
             />
-          ) : (
-            <></>
           )}
 
-          <input 
-            type="text" 
-            placeholder="Username" 
-            name="username"
-            value={formData.username}
+          <input
+            type="email"
+            placeholder="Email"
+            name="email"
+            value={formData.email}
             onChange={handleInputChange}
             required
           />
-          <input 
-            type="password" 
-            placeholder="Password" 
+
+          <input
+            type="password"
+            placeholder="Password"
             name="password"
             value={formData.password}
             onChange={handleInputChange}
             required
           />
-          
-          {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
-          
+
+          {error && <p style={{ color: "red", fontSize: 14 }}>{error}</p>}
+
           <button type="submit" className="login-btn">
             {signState}
           </button>
 
+          {/* --- Google Sign-In Button --- */}
+          <button
+            type="button"
+            className="login-btn google-btn"
+            onClick={handleGoogle}
+            style={{ marginTop: 8 }}
+          >
+            Continue with Google
+          </button>
+
           <div className="form-help">
-            <div className="remember">
+            <label className="remember">
               <input type="checkbox" className="checkbox" />
-              <label htmlFor="checkbox">Remember Me</label>
-            </div>
+              <span>Remember Me</span>
+            </label>
             <p>Need Help</p>
           </div>
         </form>
+
         <div className="form-switch">
-          {signState == "Sign In" ? (
+          {signState === "Sign In" ? (
             <p>
               New to Netflix?{" "}
-              <span
-                onClick={() => {
-                  setSignState("Sign Up");
-                }}
-              >
-                Sign up Now
-              </span>
+              <span onClick={() => setSignState("Sign Up")}>Sign up Now</span>
             </p>
           ) : (
             <p>
-              Already have Account
-              <span
-                onClick={() => {
-                  setSignState("Sign In");
-                }}
-              >
-                Sign In Now
-              </span>
+              Already have Account?{" "}
+              <span onClick={() => setSignState("Sign In")}>Sign In Now</span>
             </p>
           )}
         </div>
       </div>
     </div>
   );
-}
+};
 
-export default Login
+export default Login;

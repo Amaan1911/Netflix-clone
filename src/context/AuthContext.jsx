@@ -1,44 +1,60 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from "react";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup,
+} from "firebase/auth";
+import { auth } from "../firebase";
 
 const AuthContext = createContext();
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  return context;
-};
+export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [currentUser, setCurrentUser] = useState(null);
+  const [loadingAuth, setLoadingAuth] = useState(true);
 
-  const login = (user, pass) => {
-    if (user === 'Amaan' && pass === 'Amaan@2003') {
-      setUsername(user);
-      setPassword(pass);
-      return { success: true };
-    } else {
-      return { success: false, message: 'Invalid credentials' };
-    }
+  // Email/Password
+  const signup = (email, password) =>
+    createUserWithEmailAndPassword(auth, email, password);
+
+  const login = (email, password) =>
+    signInWithEmailAndPassword(auth, email, password);
+
+  const logout = () => signOut(auth);
+
+  // Google Sign-In
+  const loginWithGoogle = async () => {
+    const provider = new GoogleAuthProvider();
+    // Optional: force account chooser
+    provider.setCustomParameters({ prompt: "select_account" });
+    const result = await signInWithPopup(auth, provider);
+    return result.user;
   };
 
-  const logout = () => {
-    setUsername('');
-    setPassword('');
-  };
-
-  const isAuthenticated = username === 'Amaan' && password === 'Amaan@2003';
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+      setLoadingAuth(false);
+    });
+    return () => unsub();
+  }, []);
 
   const value = {
-    username,
-    password,
-    isAuthenticated,
+    currentUser,
+    isAuthenticated: !!currentUser,
+    loadingAuth,
+    signup,
     login,
-    logout
+    logout,
+    loginWithGoogle,
   };
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {!loadingAuth && children}
     </AuthContext.Provider>
   );
-}; 
+};

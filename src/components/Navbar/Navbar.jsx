@@ -2,6 +2,7 @@ import React, {useEffect, useRef} from "react";
 import { useNavigate } from "react-router-dom";
 import { useWatchLater } from "../../context/WatchLaterContext";
 import "./navbar.css";
+// import { useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const navRef = useRef();
@@ -64,7 +65,8 @@ const Navbar = () => {
           <i className="fas fa-chevron-down"></i>
 
           <div className="dropdown">
-            <p>Sign out of netflix</p>
+          <p onClick={() => navigate("/login")}>Sign out of netflix</p>
+
           </div>
         </div>
       </div>

@@ -38,26 +38,21 @@ const player = () => {
 
   return (
     <div className="player">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px' }}>
-        <img onClick={()=>{
-          navigate("/");
-        }} src={back_arrow_icon} alt="" />
-        <button 
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "10px",
+        }}
+      >
+        <img
           onClick={() => {
-            logout();
-            navigate('/');
+            navigate("/");
           }}
-          style={{
-            background: '#e50914',
-            color: 'white',
-            border: 'none',
-            padding: '8px 16px',
-            borderRadius: '4px',
-            cursor: 'pointer'
-          }}
-        >
-          Logout
-        </button>
+          src={back_arrow_icon}
+          alt=""
+        />
       </div>
       <iframe
         width="90%"
@@ -69,7 +64,7 @@ const player = () => {
       ></iframe>
       <p>{apiData.name}</p>
       <p>{apiData.key}</p>
-      <p>{apiData.published_at.slice(0,10)}</p>
+      <p>{apiData.published_at.slice(0, 10)}</p>
     </div>
   );
 };

@@ -1,12 +1,20 @@
-import React from 'react';
-import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from '../context/AuthContext';
+import React from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const ProtectedRoutes = () => {
-    const { username, password } = useAuth();
-    const isAuthenticated = username === "Amaan" && password === "Amaan@2003";
+  const { isAuthenticated, loadingAuth } = useAuth();
+  const location = useLocation();
 
-    return isAuthenticated ? <Outlet /> : <Navigate to="/login" />;
+  // While Firebase is figuring out the session, show nothing (or a spinner)
+  if (loadingAuth) return null;
+
+  if (!isAuthenticated) {
+    // preserve where the user was trying to go
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  return <Outlet />;
 };
 
-export default ProtectedRoutes; 
+export default ProtectedRoutes;
